@@ -504,17 +504,17 @@
     </div>
   </div>
 
-  <div class="pp-note" style="background:rgba(127,176,105,.08);border-color:rgba(127,176,105,.3)">
-    <strong>Every one of the eight leaders improved.</strong> Individual gains ranged from +0.03 to +0.24, with an average of about +0.11 per leader (the group mean moved +0.09). Post-assessment, 7 of the 8 sit above the 1.0 benchmark, up from 6 at baseline — with two leaders crossing from below the line to clearly above it.
+  <div class="pp-note" style="background:var(--panel);border-color:var(--hair)">
+    <strong>Six of the eight leaders improved; two declined.</strong> Gains among the six (up to +0.24) outweighed the two decreases (−0.06 and −0.12), so the group mean still moved up +0.09 (1.08 → 1.17). Post-assessment, 7 of the 8 sit above the 1.0 benchmark, up from 6 at baseline. The two who dropped are worth individual attention — a group average can rise even as some individuals fall.
   </div>
 
   <div class="ppbars">
     <div class="ppbars-t">Per-leader movement (pre → post)</div>
     <div id="ppchart"></div>
-    <div class="cap">Each row is one leader. The dot on the left is their July 2025 baseline; the arrow head on the right is their June 2026 re-assessment. All movement is positive.</div>
+    <div class="cap">Top group: the 8 leaders re-assessed — the left dot is their July 2025 baseline, the arrow head their June 2026 re-assessment (green = gained, rust = declined). Bottom group: the 16 leaders with a baseline only, shown as single muted dots at their starting score — no re-assessment taken yet.</div>
   </div>
 
-  <p style="font-size:12.5px;color:var(--dim);margin-top:16px">Note: the 8 leaders shown here are those who completed both assessments. The other 16 in this cohort have a single (baseline) measurement so far. Beta gains reflect change over the ~11-month period and are consistent with, but not proof of, program impact — a controlled comparison would be needed to isolate the cause.</p>
+  <p style="font-size:12.5px;color:var(--dim);margin-top:16px">Note: the 8 leaders in the top group completed both assessments; the 16 below have a single baseline so far. Beta changes reflect the ~11-month period between assessments and are consistent with, but not proof of, program impact — a controlled comparison would be needed to isolate the cause. All eight pre/post values have been verified directly against the database.</p>
 </section>
 
 <section class="wrap reveal">
@@ -522,7 +522,7 @@
   <div class="takeaway">
     <h3>What this group's 1.04 — and its movement — actually means</h3>
     <p>This is a <strong>large, evenly-distributed cohort sitting just above the benchmark</strong>. A mean beta of 1.04 puts it marginally ahead of both the whole database and Boeing's own organisation-wide average. With 24 leaders spread smoothly from 0.79 to 1.38, there's no outlier story here — just a healthy range with a clear lower third that has the most room to grow.</p>
-    <p>But the real headline is the <strong>movement</strong>. Uniquely among these groups, this cohort was re-assessed ~11 months after baseline, and all eight leaders with a second measurement improved — a group-average gain of +0.09 beta, with two crossing from below the benchmark to above it. Whatever else the numbers say, this group got measurably more ready over the year.</p>
+    <p>But the real headline is the <strong>movement</strong>. Uniquely among these groups, this cohort was re-assessed ~11 months after baseline, and the group with a second measurement gained on average — +0.09 beta (1.08 → 1.17), with 6 of 8 improving and 2 declining. The net direction is positive and one leader crossed from below the benchmark to above, but the two declines are a real signal, not noise: a rising average doesn't mean everyone rose.</p>
     <p>The development story is consistent with every group: Movement and Nutrition are the softest pillars, weakest exactly under pressure, while Mindset is strong. The group's to-be-visions show they <em>want</em> to prioritise physical health — so the opportunity is turning that intent into daily habit. And the lower third of the distribution, not the average, is where coaching attention will move the number most.</p>
   </div>
 </section>
@@ -740,8 +740,8 @@ function qcard(q){
 // pre -> post per-leader movement chart
 (function(){
   var pairs=[
-    {pre:1.179,post:1.205},{pre:0.929,post:1.045},{pre:0.955,post:1.104},{pre:1.029,post:1.195},
-    {pre:0.938,post:1.179},{pre:1.071,post:1.127},{pre:1.182,post:1.406},{pre:1.162,post:1.237}
+    {pre:0.938,post:1.179},{pre:0.955,post:1.104},{pre:1.029,post:1.195},{pre:1.045,post:0.929},
+    {pre:1.127,post:1.071},{pre:1.162,post:1.237},{pre:1.179,post:1.205},{pre:1.182,post:1.406}
   ].sort(function(a,b){return a.pre-b.pre;});
   var baseline=[0.789,0.838,0.873,0.883,0.890,0.912,0.945,1.007,1.033,1.065,1.101,1.107,1.114,1.260,1.263,1.380];
   var el=document.getElementById('ppchart'); if(!el) return;
@@ -757,11 +757,12 @@ function qcard(q){
   pairs.forEach(function(p,i){
     var y=padT+18+i*rowH+rowH/2;
     var x1=x(p.pre),x2=x(p.post);
-    s+='<line x1="'+x1+'" y1="'+y+'" x2="'+x2+'" y2="'+y+'" stroke="#7fb069" stroke-width="2" opacity=".5"/>';
+    var up=p.post>=p.pre, col=up?'#7fb069':'#c9683f', tcol=up?'#a8cc2e':'#d98a5f';
+    s+='<line x1="'+x1+'" y1="'+y+'" x2="'+x2+'" y2="'+y+'" stroke="'+col+'" stroke-width="2" opacity=".5"/>';
     s+='<circle cx="'+x1+'" cy="'+y+'" r="4" fill="#6d6b60"/>';
-    s+='<circle cx="'+x2+'" cy="'+y+'" r="5" fill="#7fb069"/>';
+    s+='<circle cx="'+x2+'" cy="'+y+'" r="5" fill="'+col+'"/>';
     s+='<text x="'+(x1-8)+'" y="'+(y+3)+'" fill="#9a988c" font-size="10" text-anchor="end">'+p.pre.toFixed(2)+'</text>';
-    s+='<text x="'+(x2+9)+'" y="'+(y+3)+'" fill="#a8cc2e" font-size="10" font-weight="700" text-anchor="start">'+p.post.toFixed(2)+'</text>';
+    s+='<text x="'+(x2+9)+'" y="'+(y+3)+'" fill="'+tcol+'" font-size="10" font-weight="700" text-anchor="start">'+p.post.toFixed(2)+'</text>';
   });
   // section label: baseline only
   var by=padT+18+pairs.length*rowH+gap;
